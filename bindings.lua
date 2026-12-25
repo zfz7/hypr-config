@@ -63,3 +63,12 @@ hl.unbind("SUPER + L")
 
 o.rebind("SUPER + bracketleft", "Send Ctrl+[", forward_key("CTRL", "bracketleft"))
 o.rebind("SUPER + bracketright", "Send Ctrl+]", forward_key("CTRL", "bracketright"))
+
+o.rebind("SUPER + LEFT", "Start of line (Home)", forward_key("", "Home"))
+o.rebind("SUPER + RIGHT", "End of line (End)", forward_key("", "End"))
+o.rebind("SUPER + SHIFT + LEFT", "Select to start of line", forward_key("SHIFT", "Home"))
+o.rebind("SUPER + SHIFT + RIGHT", "Select to end of line", forward_key("SHIFT", "End"))
+
+-- Keep Super+arrows for text navigation.
+o.rebind("SUPER + comma", "Focus on left window", hl.dsp.focus({ direction = "l" }))
+o.rebind("SUPER + period", "Focus on right window", hl.dsp.focus({ direction = "r" }))
