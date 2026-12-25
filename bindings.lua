@@ -72,3 +72,5 @@ o.rebind("SUPER + SHIFT + RIGHT", "Select to end of line", forward_key("SHIFT", 
 -- Keep Super+arrows for text navigation.
 o.rebind("SUPER + comma", "Focus on left window", hl.dsp.focus({ direction = "l" }))
 o.rebind("SUPER + period", "Focus on right window", hl.dsp.focus({ direction = "r" }))
+o.rebind("SUPER + SHIFT + comma", "Swap window to the left", hl.dsp.window.swap({ direction = "l" }))
+o.rebind("SUPER + SHIFT + period", "Swap window to the right", hl.dsp.window.swap({ direction = "r" }))
