@@ -43,3 +43,20 @@ o.rebind("SUPER + Z", "Undo (Ctrl+Z)", function()
     hl.dispatch(hl.dsp.send_key_state({ mods = "CTRL", key = "Z", state = "up" }))
   end, { timeout = 50, type = "oneshot" })
 end)
+
+local function forward_key(mods, key)
+  return function()
+    hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "down" }))
+    hl.timer(function()
+      hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "up" }))
+    end, { timeout = 50, type = "oneshot" })
+  end
+end
+
+o.rebind("SUPER + R", "Send Ctrl+R", forward_key("CTRL", "R"))
+o.rebind("SUPER + SHIFT + R", "Send Ctrl+Shift+R", forward_key("CTRL SHIFT", "R"))
+o.rebind("SUPER + S", "Save (Ctrl+S)", forward_key("CTRL", "S"))
+o.rebind("SUPER + F", "Find (Ctrl+F)", forward_key("CTRL", "F"))
+o.rebind("SUPER + SHIFT + Z", "Redo (Ctrl+Shift+Z)", forward_key("CTRL SHIFT", "Z"))
+
+hl.unbind("SUPER + L")
