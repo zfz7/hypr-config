@@ -60,3 +60,6 @@ o.rebind("SUPER + F", "Find (Ctrl+F)", forward_key("CTRL", "F"))
 o.rebind("SUPER + SHIFT + Z", "Redo (Ctrl+Shift+Z)", forward_key("CTRL SHIFT", "Z"))
 
 hl.unbind("SUPER + L")
+
+o.rebind("SUPER + bracketleft", "Send Ctrl+[", forward_key("CTRL", "bracketleft"))
+o.rebind("SUPER + bracketright", "Send Ctrl+]", forward_key("CTRL", "bracketright"))
