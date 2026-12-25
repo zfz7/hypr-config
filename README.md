@@ -1,0 +1,4 @@
+# Hyprland Config
+
+### Setup
+
